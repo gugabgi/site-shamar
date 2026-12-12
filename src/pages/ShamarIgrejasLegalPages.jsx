@@ -188,14 +188,15 @@ const PrivacyPolicyContent = () => (
           <li>endereço de e-mail;</li>
           <li>número de telefone;</li>
           <li>informações cadastrais do membro;</li>
+          <li>dados bancários informados na ficha de membresia, como banco, agência, conta corrente e chave PIX, quando esses campos forem utilizados pela organização;</li>
           <li>fotografia de perfil, quando disponibilizada;</li>
           <li>igreja ou unidade à qual o membro está vinculado;</li>
           <li>informações relacionadas a ministérios, departamentos, equipes e atividades;</li>
           <li>escalas e participação em atividades;</li>
           <li>registros de presença;</li>
           <li>informações necessárias à autenticação e acesso à conta;</li>
-          <li>identificadores técnicos necessários ao funcionamento do aplicativo;</li>
-          <li>tokens necessários ao envio de notificações;</li>
+          <li>identificadores técnicos necessários ao funcionamento do aplicativo, como o identificador da instalação do Shamar Igrejas e, no Android, o identificador da instalação do Firebase;</li>
+          <li>tokens técnicos de notificações, incluindo o token Expo e o registro de entrega usado pelo serviço de notificações do sistema operacional;</li>
           <li>localização do dispositivo, quando necessária para determinada funcionalidade e mediante as permissões aplicáveis;</li>
           <li>informações fornecidas voluntariamente pelo usuário ou cadastradas pela organização à qual esteja vinculado.</li>
         </LegalList>
@@ -207,6 +208,7 @@ const PrivacyPolicyContent = () => (
         <LegalList>
           <li>identificar e autenticar o usuário;</li>
           <li>vincular o usuário à igreja correspondente;</li>
+          <li>manter o cadastro administrativo de membros, incluindo os dados bancários e a chave PIX informados para essa finalidade na ficha de membresia;</li>
           <li>disponibilizar as funcionalidades do aplicativo;</li>
           <li>apresentar informações relacionadas à participação do membro;</li>
           <li>administrar escalas, atividades, ministérios e outros recursos;</li>
@@ -244,7 +246,9 @@ const PrivacyPolicyContent = () => (
           <li>comunicados;</li>
           <li>informações relacionadas à conta ou participação do usuário.</li>
         </LegalList>
-        <p>Para possibilitar o envio dessas notificações, identificadores técnicos e tokens de notificação poderão ser tratados pelos serviços utilizados pela plataforma.</p>
+        <p>Quando o usuário permite notificações e o registro é concluído, a Shamar Sistemas mantém o identificador da instalação do aplicativo e o token Expo associados à conta, para direcionar avisos ao dispositivo e controlar quais vínculos estão ativos. No Android, o Firebase pode gerar seu próprio identificador de instalação e registrar o dispositivo para entrega durante a inicialização. O registro técnico do Android e a permissão para exibir avisos são controles distintos.</p>
+
+        <p>Ao sair da conta, o aplicativo solicita a desativação do vínculo de envio daquela conta com a instalação. O vínculo desativado deixa de ser elegível para novos avisos daquela conta e seu registro pode permanecer na base até o tratamento de exclusão ou outra remoção aplicável. Sair da conta ou revogar a permissão do sistema não elimina, por si só, os registros técnicos mantidos pelos serviços de entrega.</p>
         <p>O usuário poderá controlar a permissão de notificações através das configurações de seu dispositivo.</p>
       </LegalSection>
 
@@ -261,6 +265,10 @@ const PrivacyPolicyContent = () => (
           <li>segurança.</li>
         </LegalList>
         <p>Esses prestadores poderão tratar informações na medida necessária para fornecer seus respectivos serviços.</p>
+
+        <p>Para encaminhar avisos, a Shamar Sistemas transmite ao Expo o token de destino e o conteúdo necessário à notificação. O Expo armazena tokens para viabilizar a entrega e encaminha as notificações ao Firebase Cloud Messaging, do Google, no Android, ou ao Apple Push Notification service, no iOS. O Firebase trata seu identificador de instalação e o registro de entrega no Android. Os dados bancários e a chave PIX da ficha de membresia têm finalidade cadastral e não integram os dados enviados a esses serviços para entrega de avisos.</p>
+
+        <p>A Shamar Sistemas recebe os pedidos dos titulares relativos ao aplicativo e coordena o encaminhamento aos prestadores quando necessário. A entrega e o tratamento nos serviços externos também seguem os termos e práticas de privacidade aplicáveis de cada prestador. Consulte as informações sobre <a href="https://expo.dev/privacy-explained" className="break-words text-blue-700 underline decoration-blue-300 underline-offset-4">privacidade no Expo</a>, <a href="https://firebase.google.com/support/privacy" className="break-words text-blue-700 underline decoration-blue-300 underline-offset-4">privacidade no Firebase</a> e <a href="https://www.apple.com/br/legal/privacy/" className="break-words text-blue-700 underline decoration-blue-300 underline-offset-4">privacidade na Apple</a>.</p>
         <p>Informações também poderão ser fornecidas quando necessário para cumprimento de obrigação legal, determinação judicial ou solicitação válida de autoridade competente.</p>
       </LegalSection>
 
@@ -282,7 +290,11 @@ const PrivacyPolicyContent = () => (
 
       <LegalSection number="9" title="Retenção">
         <p>Os dados serão mantidos pelo período necessário ao cumprimento das finalidades para as quais foram tratados, prestação dos serviços, cumprimento de obrigações legais ou regulatórias e exercício regular de direitos.</p>
-        <p>Quando não houver mais necessidade ou fundamento legítimo para manutenção, os dados poderão ser excluídos ou anonimizados, conforme aplicável.</p>
+        <p>Quando o tratamento deixa de ser necessário e não há fundamento legítimo para conservar os dados, eles são excluídos ou anonimizados, conforme aplicável.</p>
+
+        <p>Os vínculos de notificação na base da Shamar são mantidos enquanto forem necessários para administrar os envios e o vínculo com a conta, ou pelo tempo necessário para concluir a exclusão e cumprir as hipóteses justificadas abaixo. A desativação por logout não inicia um prazo automático de eliminação. Quando houver retenção necessária por segurança, prevenção de fraude, obrigação legal ou exercício regular de direitos, o acesso fica restrito à finalidade aplicável. A retenção termina quando se encerrar a obrigação, o prazo legal aplicável ou a necessidade documentada que a justificou.</p>
+
+        <p>Nos prestadores, a retenção depende do tipo de dado e do serviço. O Expo mantém os tokens utilizados para viabilizar a entrega e sua documentação pública não indica prazo fixo de eliminação por token individual. Para o Firebase Cloud Messaging, o Google informa que conserva o identificador de instalação até a solicitação técnica de exclusão e que remove os dados associados a esse identificador de sistemas ativos e backups em até 180 dias após a chamada de exclusão. Esse prazo é específico dessa operação do Firebase e não começa com o logout ou com a solicitação de exclusão da conta no aplicativo.</p>
       </LegalSection>
 
       <LegalSection number="10" title="Exclusão da conta e dos dados">
@@ -292,13 +304,15 @@ const PrivacyPolicyContent = () => (
         <p>A solicitação poderá ser realizada pelo recurso disponibilizado no aplicativo ou pela página pública de solicitação de exclusão:</p>
         <p>
           <strong>
-            <a className="break-words text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-emerald-700" href="http://www.shamarsistemas.com.br/shamar-igrejas/exclusao-de-conta">
+            <a className="break-words text-blue-700 underline decoration-blue-300 underline-offset-4 transition hover:text-emerald-700" href="https://www.shamarsistemas.com.br/shamar-igrejas/exclusao-de-conta">
               www.shamarsistemas.com.br/shamar-igrejas/exclusao-de-conta
             </a>
           </strong>
         </p>
         <p>Para proteger o usuário, poderá ser necessária a confirmação de sua identidade antes do processamento da solicitação.</p>
-        <p>Após a validação, os dados associados serão excluídos ou anonimizados, conforme aplicável.</p>
+        <p>Após a validação, a exclusão da conta encerra o acesso e inicia o tratamento dos dados pessoais associados à conta. Na base da Shamar, o fluxo de exclusão contempla a remoção dos vínculos de notificações associados à conta. Os demais dados associados são excluídos ou anonimizados conforme a natureza do registro e as hipóteses de retenção descritas nesta Política. Dados cadastrais e registros institucionais mantidos pela igreja podem exigir análise pela organização responsável, inclusive quanto à necessidade e ao fundamento para sua conservação.</p>
+
+        <p>Quando houver dados associados à conta em um prestador, a Shamar Sistemas encaminhará a solicitação aplicável pelo canal correspondente. A confirmação ao titular distinguirá o que foi tratado na base da Shamar, o que foi encaminhado ao prestador e o que permanece pendente ou sujeito a retenção justificada. A remoção de um vínculo na Shamar não comprova a eliminação de uma cópia mantida pelo prestador nem a exclusão de toda a instalação do dispositivo.</p>
         <p>Determinadas informações poderão ser mantidas quando sua conservação for necessária para cumprimento de obrigação legal ou regulatória, segurança, prevenção de fraudes, exercício regular de direitos ou outra hipótese legítima prevista na legislação.</p>
         <p>Quando houver retenção por uma dessas razões, as informações serão utilizadas somente para a finalidade que justificar sua conservação.</p>
       </LegalSection>
@@ -484,7 +498,7 @@ export const PrivacyPolicyPage = () => {
     <LegalPageLayout
       eyebrow="Produto Shamar Igrejas"
       title="Política de Privacidade — Shamar Igrejas"
-      updatedAt="22 de agosto de 2026"
+      updatedAt="11 de dezembro de 2026"
     >
       <PrivacyPolicyContent />
     </LegalPageLayout>
